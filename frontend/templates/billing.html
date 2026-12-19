@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Bill</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+<nav>
+    <h2>Billing System</h2>
+    <div>
+        <a href="/">Home</a>
+        <a href="/billing">Billing</a>
+        <a href="/products">Products</a>
+        <a href="/customers">Customers</a>
+    </div>
+</nav>
+
+<div class="main-container">
+
+    <h1>Create New Bill</h1>
+    <p>Enter purchased product details below.</p>
+
+    <form action="/generate-invoice" method="POST">
+
+        <div class="form-box">
+
+            <h2>Product Details</h2>
+
+            <label>Product Name</label>
+            <input type="text" name="product_name"
+                   placeholder="Enter product name" required>
+
+            <label>Quantity</label>
+            <input type="number" name="quantity"
+                   min="1" value="1" required>
+
+            <label>Price (PKR)</label>
+            <input type="number" name="price"
+                   min="0" step="0.01"
+                   placeholder="Enter price" required>
+
+        </div>
+
+        <h2>Customer Details</h2>
+
+        <div class="form-box">
+
+            <label>Buyer Name</label>
+            <input type="text" name="customer_name"
+                   placeholder="Customer name" required>
+
+            <label>Phone Number</label>
+            <input type="text" name="phone"
+                   placeholder="Phone number">
+
+            <label>Discount (%)</label>
+            <input type="number" name="discount"
+                   min="0" max="100" step="0.01"
+                   value="0" required>
+
+        </div>
+
+        <button type="submit">
+            Generate Invoice
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

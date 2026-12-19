@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customers</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav>
+    <h2>Billing System</h2>
+    <div>
+        <a href="/">Home</a>
+        <a href="/billing">Billing</a>
+        <a href="/products">Products</a>
+        <a href="/customers">Customers</a>
+    </div>
+</nav>
+
+<div class="main-container">
+
+    <h1>Customer Management</h1>
+    <p>Manage your customer information.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="error-message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form action="/add-customer" method="POST" class="form-box">
+
+        <label>Customer Name</label>
+        <input type="text" name="customer_name"
+               placeholder="Enter customer name" required>
+
+        <label>Phone Number</label>
+        <input type="text" name="phone"
+               placeholder="Enter phone number">
+
+        <button type="submit">Save Customer</button>
+
+    </form>
+
+    <h2>Recent Customers</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Customer Name</th>
+            <th>Phone</th>
+        </tr>
+
+        {% for customer in customers %}
+        <tr>
+            <td>{{ customer.id }}</td>
+            <td>{{ customer.customer_name }}</td>
+            <td>{{ customer.phone or 'Not provided' }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="3">No customers added yet.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,194 @@
+
+/* =================================
+   BILLING SYSTEM - INVOICE DESIGN
+================================= */
+
+
+
+* {
+     margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 30px 15px;
+}
+
+/* Invoice Main Container */
+
+.invoice-box {
+    background: #ffffff;
+    max-width: 800px;
+    width: 100%;
+    margin: 20px auto;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+/* Company Header */
+
+.invoice-box h1 {
+    font-size: 28px;
+    color: #1e3a8a;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.invoice-box > p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.invoice-box hr {
+    border: none;
+    border-top: 2px solid #e2e8f0;
+    margin: 25px 0;
+}
+
+/* Invoice Heading */
+
+.invoice-box h2 {
+    color: #2563eb;
+    margin: 20px 0;
+    font-size: 24px;
+}
+
+/* Invoice Information */
+
+.invoice-info {
+    background: #f8fafc;
+    padding: 18px;
+    border-radius: 6px;
+    margin: 20px 0;
+    line-height: 2;
+}
+
+.invoice-info p {
+    font-size: 14px;
+}
+
+/* Product Table */
+
+.invoice-box table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0;
+}
+
+.invoice-box th {
+    background: #1e293b;
+    color: white;
+    padding: 14px 10px;
+    text-align: left;
+}
+
+.invoice-box td {
+    padding: 14px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+.invoice-box tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+/* Total Section */
+
+.total-section {
+    text-align: right;
+    margin: 25px 0;
+    line-height: 2.2;
+}
+
+.total-section p {
+    color: #475569;
+}
+
+.total-section h2 {
+    color: #15803d;
+    font-size: 23px;
+    border-top: 2px solid #e2e8f0;
+    padding-top: 12px;
+}
+
+/* Thank You Message */
+
+.invoice-box h3 {
+    text-align: center;
+    color: #1e3a8a;
+    margin: 35px 0 15px;
+}
+
+/* Buttons */
+
+.invoice-box button {
+    background: #2563eb;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 5px;
+    margin: 10px 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.invoice-box button:hover {
+    background: #1d4ed8;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .invoice-box {
+        padding: 18px;
+    }
+
+    .invoice-box h1 {
+        font-size: 22px;
+    }
+
+    .invoice-box table {
+        font-size: 11px;
+    }
+
+    .invoice-box th,
+    .invoice-box td {
+        padding: 8px 5px;
+    }
+
+    .total-section h2 {
+        font-size: 19px;
+    }
+}
+
+/* Print Invoice */
+
+@media print {
+
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    .invoice-box {
+        box-shadow: none;
+        border-radius: 0;
+        margin: 0;
+        max-width: 100%;
+        padding: 20px;
+    }
+
+    .invoice-box button {
+        display: none;
+    }
+}

@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav>
+    <h2>Billing System</h2>
+    <div>
+        <a href="/">Home</a>
+        <a href="/billing">Billing</a>
+        <a href="/products">Products</a>
+        <a href="/customers">Customers</a>
+    </div>
+</nav>
+
+<div class="main-container">
+
+    <h1>Product Management</h1>
+    <p>Manage your company products.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="error-message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form action="/add-product" method="POST" class="form-box">
+        <label>Product Name</label>
+        <input type="text" name="product_name"
+               placeholder="Product name" required>
+
+        <label>Product Price (PKR)</label>
+        <input type="number" name="price"
+               placeholder="Product price" min="0"
+               step="0.01" required>
+
+        <button type="submit">Add Product</button>
+    </form>
+
+    <h2>Available Products</h2>
+
+    <table>
+        <tr>
+            <th>Product ID</th>
+            <th>Product Name</th>
+            <th>Price</th>
+        </tr>
+
+        {% for product in products %}
+        <tr>
+            <td>{{ product.id }}</td>
+            <td>{{ product.product_name }}</td>
+            <td>Rs. {{ "%.2f"|format(product.price) }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="3">No products added yet.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+</body>
+</html>

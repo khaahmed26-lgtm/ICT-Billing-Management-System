@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Invoice</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/invoice.css') }}">
+</head>
+
+<body>
+
+<div class="invoice-box">
+
+    <h1>{{ company_name }}</h1>
+    <p>Billing Management System</p>
+
+    <hr>
+
+    <h2>INVOICE</h2>
+
+    <div class="invoice-info">
+
+        <p>
+            <b>Invoice No:</b>
+            {{ invoice.invoice_number }}
+        </p>
+
+        <p>
+            <b>Date:</b>
+            {{ invoice.invoice_date }}
+        </p>
+
+        <p>
+            <b>Customer:</b>
+            {{ invoice.customer_name }}
+        </p>
+
+        <p>
+            <b>Phone:</b>
+            {{ invoice.phone or 'Not provided' }}
+        </p>
+
+    </div>
+
+    <table>
+
+        <tr>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Total</th>
+        </tr>
+
+        {% for item in items %}
+        <tr>
+            <td>{{ item.product_name }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>Rs. {{ "%.2f"|format(item.unit_price) }}</td>
+            <td>Rs. {{ "%.2f"|format(item.subtotal) }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <div class="total-section">
+
+        <p>
+            Subtotal:
+            Rs. {{ "%.2f"|format(invoice.total) }}
+        </p>
+
+        <p>
+            Discount:
+            Rs. {{ "%.2f"|format(invoice.discount) }}
+        </p>
+
+        <h2>
+            Grand Total:
+            Rs. {{ "%.2f"|format(invoice.grand_total) }}
+        </h2>
+
+    </div>
+
+    <h3>Thank You For Your Purchase!</h3>
+
+    <button onclick="window.print()">Print Invoice</button>
+
+    <a href="{{ url_for('billing_page') }}">
+        <button type="button">New Bill</button>
+    </a>
+
+</div>
+
+</body>
+</html>

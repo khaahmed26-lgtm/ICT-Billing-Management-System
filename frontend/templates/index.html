@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing System - Welcome</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="setup-box">
+
+    <h1>Billing Management System</h1>
+    <p>Welcome to your smart billing solution</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="error-message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form action="/" method="POST">
+
+        <label>Your Name</label>
+        <input
+            type="text"
+            name="user_name"
+            placeholder="Enter your name"
+            required
+        >
+
+        <label>Company Name</label>
+        <input
+            type="text"
+            name="company_name"
+            placeholder="Enter company name"
+            required
+        >
+
+        <button type="submit">Get Started</button>
+
+    </form>
+
+    <p class="small-text">Simple • Fast • Reliable</p>
+
+</div>
+
+</body>
+</html>
